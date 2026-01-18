@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weekly Garden Tracker</title>
+
+<style>
+body {
+    font-family: "Georgia", serif;
+    background: linear-gradient(#eef7f1, #d6ecdf);
+    padding: 40px;
+    color: #2f4f3e;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.goal {
+    font-size: 0.9em;
+    color: #4f6f5f;
+    margin-bottom: 6px;
+}
+
+.benefactor {
+    font-size: 0.9em;
+    font-style: italic;
+    color: #4f6f5f;
+    margin-bottom: 10px;
+}
+
+.leaves {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.progress-container {
+    background: #cfe3d6;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 26px;
+}
+
+.progress-bar {
+    height: 26px;
+    width: 0%;
+    background: linear-gradient(to right, #6fa88b, #4f8f6f);
+    color: white;
+    text-align: center;
+    line-height: 26px;
+    transition: width 0.3s;
+}
+
+button {
+    margin-top: 10px;
+    background: #6fa88b;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a967b;
+}
+
+.reflection {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌿 Weekly Acts of Care Tracker</h1>
+<p class="subtitle">
+Tracking habits that nurture people, the Earth, and Creation
+</p>
+
+<!-- ACTION 1 -->
+<div class="card">
+    <h3>♻️ Proper Waste Disposal</h3>
+    <div class="goal">Weekly Goal: 10 times</div>
+    <div class="benefactor">
+        Benefactors: the environment, animals, and the community who share clean and safe spaces.
+    </div>
+    <div class="leaves" id="leaves1">🍃🍃🍃🍃🍃🍃🍃🍃🍃🍃</div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="bar1">0 / 10</div>
+    </div>
+
+    <button onclick="addProgress(1)">+1 Action</button>
+</div>
+
+<!-- ACTION 2 -->
+<div class="card">
+    <h3>🤝 Helping Others</h3>
+    <div class="goal">Weekly Goal: 10 times</div>
+    <div class="benefactor">
+        Benefactors: classmates, family members, and myself through stronger relationships and shared responsibility.
+    </div>
+    <div class="leaves" id="leaves2">🍃🍃🍃🍃🍃🍃🍃🍃🍃🍃</div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="bar2">0 / 10</div>
+    </div>
+
+    <button onclick="addProgress(2)">+1 Action</button>
+</div>
+
+<!-- ACTION 3 -->
+<div class="card">
+    <h3>🛍️ Mindful Consumption</h3>
+    <div class="goal">Weekly Goal: 10 times</div>
+    <div class="benefactor">
+        Benefactors: future generations, natural resources, and society by reducing waste and overconsumption.
+    </div>
+    <div class="leaves" id="leaves3">🍃🍃🍃🍃🍃🍃🍃🍃🍃🍃</div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="bar3">0 / 10</div>
+    </div>
+
+    <button onclick="addProgress(3)">+1 Action</button>
+</div>
+
+<!-- REFLECTION -->
+<div class="reflection">
+    <h2>🌱 Understanding: Why Care Is Connected</h2>
+    <p>
+        Caring for the environment, caring for people, and caring for Creation are deeply connected
+        because they affect one another in everyday life. When the environment is harmed, people—
+        especially the vulnerable—suffer through pollution, lack of resources, and unsafe living
+        conditions. In the same way, when people act without compassion or responsibility, Creation
+        is treated as something disposable rather than something sacred.
+    </p>
+    <p>
+        Integral ecology matters in my life because it reminds me that my daily actions reflect my
+        values and faith. Small habits such as helping others, managing waste properly, and using
+        only what I need show respect for Creation as a gift entrusted to us by God. Through these
+        actions, I practice stewardship, empathy, and responsibility—not only for myself, but for
+        others and for future generations. By caring for Creation, I also care for people, and in
+        doing so, I live out my faith in meaningful and concrete ways.
+    </p>
+</div>
+
+<script>
+let progress = [0,0,0];
+const goal = 10;
+
+function addProgress(task) {
+    let index = task - 1;
+
+    if (progress[index] < goal) {
+        progress[index]++;
+
+        let percent = (progress[index] / goal) * 100;
+        let bar = document.getElementById("bar" + task);
+        let leaves = document.getElementById("leaves" + task);
+
+        bar.style.width = percent + "%";
+        bar.textContent = progress[index] + " / " + goal;
+
+        let filled = "🌿".repeat(progress[index]);
+        let empty = "🍃".repeat(goal - progress[index]);
+        leaves.textContent = filled + empty;
+    }
+}
+</script>
+
+</body>
+</html>
